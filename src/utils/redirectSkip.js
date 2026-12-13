@@ -20,7 +20,7 @@ import { Capacitor } from '@capacitor/core'
 import { getBrowserUrl } from './inAppBrowserTools'
 
 /** TouchGal 站点（与用户脚本保持一致，含 www. 前缀） */
-const TG_HOSTS = /(^|\.)touchgal\.(?:ink|top)$/i
+const TG_HOSTS = /(^|\.)touchgal\.(?:pro|ink|top)$/i
 
 export function isTouchGalUrl(url) {
   try {
@@ -321,7 +321,7 @@ let installed = false
  * 在 main.js 调用一次即可，重复调用会被忽略。
  *
  * `browserPageLoaded` 的负载只有 id（不带 url），地址取自 inAppBrowserTools
- * 里 `urlChangeEvent` 记录的映射；只有 touchgal.ink / touchgal.top 才注入。
+ * 里 `urlChangeEvent` 记录的映射；touchgal.pro 与旧域名 ink/top 都会注入。
  */
 export function installRedirectSkipWatcher() {
   if (installed) return

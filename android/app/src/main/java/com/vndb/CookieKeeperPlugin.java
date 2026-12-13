@@ -40,7 +40,7 @@ public class CookieKeeperPlugin extends Plugin {
     /**
      * 把 urls 里的 cookie 全部重写为持久 cookie 并落盘。
      *
-     * @param call urls: JSArray<string>，例如 ["https://www.touchgal.ink", ...]
+     * @param call urls: JSArray<string>，例如 ["https://www.touchgal.pro", ...]
      */
     @PluginMethod
     public void persist(PluginCall call) {

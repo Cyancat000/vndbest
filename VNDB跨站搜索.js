@@ -6,6 +6,8 @@
 // @author       Hatsube
 // @match        https://vndb.org/*
 // @match        https://www.vndb.org/*
+// @match        https://touchgal.pro/*
+// @match        https://www.touchgal.pro/*
 // @match        https://touchgal.ink/*
 // @match        https://www.touchgal.ink/*
 // @match        https://touchgal.top/*
@@ -27,7 +29,7 @@
     'use strict';
     const PANEL_ID = 'vndb-jump-panel';
     const STYLE_ID = 'vndb-jump-style';
-    const TOUCHGAL_ORIGIN = 'https://www.touchgal.ink';
+    const TOUCHGAL_ORIGIN = 'https://www.touchgal.pro';
     const TG_QUERY_PARAM = 'tgq';
     const MODE_VN = 'vn';
     const MODE_TITLE = 'title';
@@ -670,7 +672,7 @@
         document.addEventListener('DOMContentLoaded', safeAutoRedirect);
         window.addEventListener('load', safeAutoRedirect);
     }
-    if (host === 'touchgal.top' || host === 'touchgal.ink') {
+    if (host === 'touchgal.top' || host === 'touchgal.ink' || host === 'touchgal.pro') {
         initRedirectSkip();
     }
     function watchRoute(onChange) {
@@ -720,14 +722,14 @@
 })();
 (function () {
   'use strict';
-  const TOUCHGAL_ORIGIN = 'https://www.touchgal.ink';
+  const host = location.hostname.replace(/^www\./, '');
+  const TOUCHGAL_ORIGIN = ['touchgal.pro', 'touchgal.ink', 'touchgal.top'].indexOf(host) !== -1 ? location.origin : 'https://www.touchgal.pro';
   const TG_SEARCH_PATH = '/search';
   const TG_QUERY_PARAM = 'tgq';
   const REACT_READY_TIMEOUT = 6000;
   const INPUT_SETTLE_MS = 300;
   const SEARCH_WATCH_MS = 1400;
   const MAX_ATTEMPTS = 4;
-  const host = location.hostname.replace(/^www\./, '');
   const path = location.pathname;
   function tgSearchUrl(keyword) {
     return TOUCHGAL_ORIGIN + TG_SEARCH_PATH + '?' + TG_QUERY_PARAM + '=' + encodeURIComponent(keyword);
@@ -928,7 +930,7 @@
       tgApiFallback(keyword);
     }, 15000);
   }
-  if (host === 'touchgal.ink' && (path.indexOf(TG_SEARCH_PATH) === 0 || tgReadKeyword())) {
+  if ((host === 'touchgal.pro' || host === 'touchgal.ink' || host === 'touchgal.top') && (path.indexOf(TG_SEARCH_PATH) === 0 || tgReadKeyword())) {
     if (document.readyState === 'loading' && !document.documentElement) {
       document.addEventListener('DOMContentLoaded', initTouchgalSearch);
     } else {

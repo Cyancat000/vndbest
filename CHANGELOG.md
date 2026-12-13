@@ -2,6 +2,12 @@
 
 本文件记录本 fork（[isTurn/vndbest](https://github.com/isTurn/vndbest)）相对上游的功能演进。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.0.17] - 2026-12-13
+
+### 修复
+
+- **TouchGal 网址更新**：跨站搜索与内置浏览器搜索改用 `https://www.touchgal.pro/`，用户脚本同步支持新域名
+
 ## [1.0.16] - 2026-11-30
 
 ### 修复

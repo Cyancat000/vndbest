@@ -90,7 +90,7 @@ jobs:
               VERSION=$(node -p "require('./package.json').version")
             fi
           fi
-          # 三段版本编码（1.0.16 -> 1001600），与本地 Gradle 规则一致且保持安装编码递增
+          # 三段版本编码（1.0.17 -> 1001700），与本地 Gradle 规则一致且保持安装编码递增
           CODE=$(node -e "
             const v='$VERSION'.split('.').map(n=>parseInt(n,10)||0);
             const [a=0,b=0,c=0]=v;

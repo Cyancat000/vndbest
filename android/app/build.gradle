@@ -14,7 +14,7 @@ def useBundledDebugKeystore = bundledDebugKeystore.exists()
 // 版本号：优先取 CI 注入的环境变量；本地构建时按 CI 同一规则由 versionName 推导
 // （major*1000000 + minor*10000 + patch*100），与 CI 的三段版本编码一致。
 // 保持安装编码递增，确保已安装临时发布包的设备也能覆盖升级。
-def appVersionName = System.getenv("VNDB_VERSION_NAME")?.trim() ?: "1.0.16"
+def appVersionName = System.getenv("VNDB_VERSION_NAME")?.trim() ?: "1.0.17"
 def envVersionCode = System.getenv("VNDB_VERSION_CODE")?.trim()
 def appVersionCode = envVersionCode ? envVersionCode.toInteger() : {
     def parts = appVersionName.tokenize('.').collect { it.replaceAll(/[^0-9].*$/, '') as int }

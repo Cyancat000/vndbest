@@ -16,7 +16,7 @@ import { InAppBrowser, ToolBarType } from '@capgo/inappbrowser'
 import { openSearchBrowserSession } from './searchBrowserSession'
 
 /** TouchGal 搜索页（与用户脚本保持一致） */
-const TG_SEARCH_URL = 'https://www.touchgal.ink/search'
+const TG_SEARCH_URL = 'https://www.touchgal.pro/search'
 
 /** 当前打开的 TouchGal WebView（同一时间只允许一个，避免叠加） */
 let active = null
@@ -25,8 +25,9 @@ let active = null
 function buildInjectCode(keyword) {
   return `(function () {
   var KEYWORD = ${JSON.stringify(String(keyword))};
-  var ORIGIN = 'https://www.touchgal.ink';
-  if (location.origin !== ORIGIN || !document.body || !document.documentElement) return;
+  var HOST = location.hostname.replace(/^www\\./, '');
+  var ORIGIN = location.origin;
+  if (HOST !== 'touchgal.pro' || !document.body || !document.documentElement) return;
   var SEARCH_PATH = '/search';
   var INPUT_SEL = 'input[role="combobox"][aria-label="搜索 Galgame"]';
   var REACT_READY_TIMEOUT = 4000;

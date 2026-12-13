@@ -8,7 +8,7 @@
 const _d = (s) => atob(s)
 
 const HOST = {
-  touchgal: _d('d3d3LnRvdWNoZ2FsLmluaw=='),
+  touchgal: _d('d3d3LnRvdWNoZ2FsLnBybw=='),
   shinnku: _d('d3d3LnNoaW5ua3UuY29t'),
   letmoe: _d('d3d3LmxldG1vZS5jb20='),
   // v2.7.4 起「稻荷」改用 inarigal.com，旧域 amoebi.com 仍会 301 过去
